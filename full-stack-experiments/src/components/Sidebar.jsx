@@ -1,22 +1,15 @@
 function Sidebar() {
   return (
-    <aside
-      style={{
-        width: "200px",
-        backgroundColor: "#f1f1f1",
-        padding: "15px",
-        minHeight: "400px",
-      }}
-    >
-      <h3>Menu</h3>
+    <div className="sidebar">
+      <h2>📋 Menu</h2>
 
       <ul>
-        <li>Home</li>
-        <li>Students</li>
-        <li>Courses</li>
-        <li>Settings</li>
+        <li>🏠 Home</li>
+        <li>👨‍🎓 Students</li>
+        <li>📚 Courses</li>
+        <li>⚙️ Settings</li>
       </ul>
-    </aside>
+    </div>
   );
 }
 

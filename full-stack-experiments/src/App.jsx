@@ -1,7 +1,10 @@
+import { useState } from "react";
+import "./App.css";
 import Header from "./components/Header";
 import Sidebar from "./components/Sidebar";
 import StudentList from "./components/StudentList";
 import Footer from "./components/Footer";
+import DashboardStats from "./components/DashboardStats";
 
 function App() {
   const students = [
@@ -28,7 +31,7 @@ function App() {
     },
   ];
 
-  const showStudents = true;
+  const [showStudents, setShowStudents] = useState(true);
 
   return (
     <div>
@@ -37,10 +40,30 @@ function App() {
       <div style={{ display: "flex" }}>
         <Sidebar />
 
-        <StudentList
-          students={students}
-          showStudents={showStudents}
-        />
+        <div style={{ flex: 1, padding: "20px" }}>
+          <button
+            onClick={() => setShowStudents(!showStudents)}
+            style={{
+              padding: "10px 20px",
+              backgroundColor: "#29408d",
+              color: "white",
+              border: "none",
+              borderRadius: "8px",
+              cursor: "pointer",
+              fontSize: "16px",
+              marginBottom: "20px",
+            }}
+          >
+            {showStudents ? "Hide Students" : "Show Students"}
+          </button>
+
+          <DashboardStats />
+
+          <StudentList
+            students={students}
+            showStudents={showStudents}
+          />
+        </div>
       </div>
 
       <Footer />
